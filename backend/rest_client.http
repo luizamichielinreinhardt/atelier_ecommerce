@@ -1,0 +1,373 @@
+### =====================================================================
+### Atelier Michielin — testes de integração (extensão "REST Client" do VS Code)
+### Rode na ordem: os blocos de login guardam o token nas variáveis.
+### Antes: backend no ar e `npm run seed` executado.
+### =====================================================================
+
+@baseUrl = http://localhost:3000
+@adminEmail = admin@atelier.com
+@adminSenha = troque-esta-senha
+@clienteEmail = maria@teste.com
+@clienteSenha = senha123
+
+### ---------------------------------------------------------------------
+### 1. ROTAS PÚBLICAS
+### ---------------------------------------------------------------------
+
+### Saúde da API
+GET {{baseUrl}}/
+
+### Listar produtos (vitrine)
+GET {{baseUrl}}/produtos
+
+### Filtrar por categoria
+GET {{baseUrl}}/produtos?categoria=Moldes
+
+### Buscar por nome
+GET {{baseUrl}}/produtos?nome=jasmine
+
+### Consulta específica por nome e por código
+GET {{baseUrl}}/produtos/buscar?nome=Molde
+
+###
+GET {{baseUrl}}/produtos/buscar?codigo=1
+
+### Consultar por código
+GET {{baseUrl}}/produtos/1
+
+### Produto inexistente (404)
+GET {{baseUrl}}/produtos/9999
+
+### Categorias
+GET {{baseUrl}}/categorias
+
+###
+GET {{baseUrl}}/categorias/1
+
+### ---------------------------------------------------------------------
+### 2. CADASTRO E LOGIN
+### ---------------------------------------------------------------------
+
+### Cadastro — CPF inválido (400)
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Maria Cliente", "email": "maria@teste.com", "senha": "senha123",
+  "cpf": "123.456.789-00", "cep": "88220-000",
+  "rua": "Rua Teste", "bairro": "Centro", "cidade": "Itapema", "uf": "SC", "numero": "100"
+}
+
+### Cadastro — CPF válido (201)
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Maria Cliente", "email": "maria@teste.com", "senha": "senha123",
+  "cpf": "111.444.777-35", "telefone": "(47) 99999-0000", "cep": "88220-000",
+  "rua": "Rua Teste", "bairro": "Centro", "cidade": "Itapema", "uf": "SC", "numero": "100"
+}
+
+### Cadastro repetido (409)
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Maria Cliente", "email": "maria@teste.com", "senha": "senha123",
+  "cpf": "111.444.777-35", "cep": "88220-000"
+}
+
+### Login do cliente (guarda o token)
+# @name loginCliente
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{ "email": "{{clienteEmail}}", "senha": "{{clienteSenha}}" }
+
+###
+@tokenCliente = {{loginCliente.response.body.token}}
+
+### Login do administrador (guarda o token)
+# @name loginAdmin
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{ "email": "{{adminEmail}}", "senha": "{{adminSenha}}" }
+
+###
+@tokenAdmin = {{loginAdmin.response.body.token}}
+
+### Login com senha errada (401)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{ "email": "{{clienteEmail}}", "senha": "errada" }
+
+### ---------------------------------------------------------------------
+### 3. AUTORIZAÇÃO JWT (rotas privadas)
+### ---------------------------------------------------------------------
+
+### Sem token → 401
+GET {{baseUrl}}/pedidos/meus-pedidos
+
+### Token inválido → 401
+GET {{baseUrl}}/pedidos/meus-pedidos
+Authorization: Bearer token.invalido.aqui
+
+### Cliente em rota de admin → 403
+POST {{baseUrl}}/categorias
+Authorization: Bearer {{tokenCliente}}
+Content-Type: application/json
+
+{ "nome": "Teste" }
+
+### ---------------------------------------------------------------------
+### 4. PERFIL DO USUÁRIO
+### ---------------------------------------------------------------------
+
+### Perfil do usuário logado
+GET {{baseUrl}}/usuarios/perfil
+Authorization: Bearer {{tokenCliente}}
+
+### Atualização completa (PUT) — troque o :id pelo id do cliente
+PUT {{baseUrl}}/usuarios/2
+Authorization: Bearer {{tokenCliente}}
+Content-Type: application/json
+
+{ "nome": "Maria Atualizada", "cep": "88220000", "rua": "Rua Teste", "bairro": "Centro", "cidade": "Itapema", "uf": "SC", "numero": "100" }
+
+### Atualização parcial (PATCH)
+PATCH {{baseUrl}}/usuarios/2
+Authorization: Bearer {{tokenCliente}}
+Content-Type: application/json
+
+{ "telefone": "(47) 98888-7777" }
+
+### Admin: listar usuários / buscar por nome
+GET {{baseUrl}}/usuarios?nome=Maria
+Authorization: Bearer {{tokenAdmin}}
+
+### Admin: consultar por código
+GET {{baseUrl}}/usuarios/2
+Authorization: Bearer {{tokenAdmin}}
+
+### ---------------------------------------------------------------------
+### 5. CATEGORIAS (admin)
+### ---------------------------------------------------------------------
+
+### Criar
+# @name novaCategoria
+POST {{baseUrl}}/categorias
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "nome": "Acessórios" }
+
+### Duplicada (409)
+POST {{baseUrl}}/categorias
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "nome": "Acessórios" }
+
+### Atualizar (PUT) — troque o :id
+PUT {{baseUrl}}/categorias/6
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "nome": "Acessórios de palco" }
+
+### Atualizar (PATCH)
+PATCH {{baseUrl}}/categorias/6
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "nome": "Acessórios" }
+
+### Apagar
+DELETE {{baseUrl}}/categorias/6
+Authorization: Bearer {{tokenAdmin}}
+
+### ---------------------------------------------------------------------
+### 6. PRODUTOS (admin)
+### ---------------------------------------------------------------------
+
+### Cadastrar produto (+ estoque inicial)
+POST {{baseUrl}}/produtos
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{
+  "titulo": "Bolsa de Crochê", "descricao": "Bolsa artesanal", "preco": 89.9,
+  "imagem": "image/ma3.jpg", "tipo": "roupa", "categoriaId": 4, "quantidadeEstoque": 5
+}
+
+### Categoria inexistente (404)
+POST {{baseUrl}}/produtos
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "titulo": "X", "preco": 10, "imagem": "image/ma3.jpg", "categoriaId": 9999 }
+
+### Atualização completa (PUT) — troque o :id
+PUT {{baseUrl}}/produtos/11
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "titulo": "Bolsa de Crochê Premium", "descricao": "Bolsa artesanal", "preco": 99.9, "imagem": "image/ma3.jpg", "tipo": "roupa", "categoriaId": 4 }
+
+### Atualização parcial (PATCH)
+PATCH {{baseUrl}}/produtos/11
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "preco": 109.9 }
+
+### Apagar
+DELETE {{baseUrl}}/produtos/11
+Authorization: Bearer {{tokenAdmin}}
+
+### ---------------------------------------------------------------------
+### 7. ESTOQUE (admin)
+### ---------------------------------------------------------------------
+
+### Listar
+GET {{baseUrl}}/estoque
+Authorization: Bearer {{tokenAdmin}}
+
+### Consultar por código
+GET {{baseUrl}}/estoque/1
+Authorization: Bearer {{tokenAdmin}}
+
+### Entrada de 5 unidades (PATCH com ajuste)
+PATCH {{baseUrl}}/estoque/8
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "ajuste": 5 }
+
+### Saída de 2 unidades
+PATCH {{baseUrl}}/estoque/8
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "ajuste": -2 }
+
+### Definir quantidade (PUT)
+PUT {{baseUrl}}/estoque/8
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "quantidade": 50 }
+
+### Estoque negativo (400)
+PATCH {{baseUrl}}/estoque/8
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "ajuste": -9999 }
+
+### ---------------------------------------------------------------------
+### 8. PEDIDOS (checkout, histórico, movimentação)
+### ---------------------------------------------------------------------
+
+### Finalizar pedido: 4 peças → 5% de desconto, estoque deduzido
+# @name pedido
+POST {{baseUrl}}/pedidos
+Authorization: Bearer {{tokenCliente}}
+Content-Type: application/json
+
+{
+  "itens": [ { "produtoId": 1, "quantidade": 1 }, { "produtoId": 8, "quantidade": 3 } ],
+  "dataEntregaDesejada": "2027-12-10"
+}
+
+### Produto esgotado (409) — "Figurino de Teatro — Modelo 3"
+POST {{baseUrl}}/pedidos
+Authorization: Bearer {{tokenCliente}}
+Content-Type: application/json
+
+{ "itens": [ { "produtoId": 5, "quantidade": 1 } ] }
+
+### Pedido vazio (400)
+POST {{baseUrl}}/pedidos
+Authorization: Bearer {{tokenCliente}}
+Content-Type: application/json
+
+{ "itens": [] }
+
+### Histórico do cliente (com status da entrega)
+GET {{baseUrl}}/pedidos/meus-pedidos
+Authorization: Bearer {{tokenCliente}}
+
+### Consultar pedido por código
+GET {{baseUrl}}/pedidos/1
+Authorization: Bearer {{tokenCliente}}
+
+### Admin: todos os pedidos (movimentação de vendas)
+GET {{baseUrl}}/pedidos
+Authorization: Bearer {{tokenAdmin}}
+
+### Admin: atualização parcial do pedido (PATCH) — cancelar devolve o estoque
+PATCH {{baseUrl}}/pedidos/1
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "status": "CANCELADO" }
+
+### Admin: atualização completa (PUT)
+PUT {{baseUrl}}/pedidos/1
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "status": "CRIADO", "dataEntregaDesejada": "2027-12-12" }
+
+### Admin: apagar pedido
+DELETE {{baseUrl}}/pedidos/1
+Authorization: Bearer {{tokenAdmin}}
+
+### ---------------------------------------------------------------------
+### 9. ENTREGAS (admin)
+### ---------------------------------------------------------------------
+
+### Listar (filtro opcional ?status=EM_TRANSITO)
+GET {{baseUrl}}/entregas
+Authorization: Bearer {{tokenAdmin}}
+
+### Consultar por código
+GET {{baseUrl}}/entregas/1
+Authorization: Bearer {{tokenAdmin}}
+
+### Em trânsito (PATCH)
+PATCH {{baseUrl}}/entregas/1
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "status": "EM_TRANSITO" }
+
+### Entregue (PUT) — preenche a data de entrega sozinho
+PUT {{baseUrl}}/entregas/1
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "status": "ENTREGUE", "observacoes": "Entregue em mãos" }
+
+### ---------------------------------------------------------------------
+### 10. RELATÓRIOS (admin) — alimentam os gráficos Chart.js
+### ---------------------------------------------------------------------
+
+### Faturamento por categoria
+GET {{baseUrl}}/relatorios/vendas
+Authorization: Bearer {{tokenAdmin}}
+
+### Estoque por produto
+GET {{baseUrl}}/relatorios/estoque
+Authorization: Bearer {{tokenAdmin}}
+
+### ---------------------------------------------------------------------
+### 11. EXCLUSÃO DE USUÁRIO (dono ou admin)
+### ---------------------------------------------------------------------
+
+### Apagar usuário (409 se tiver pedidos)
+DELETE {{baseUrl}}/usuarios/2
+Authorization: Bearer {{tokenAdmin}}

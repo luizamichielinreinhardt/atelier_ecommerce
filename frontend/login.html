@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar — Atelier Michielin</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="shortcut icon" href="image/favicon.png" type="image/png">
+</head>
+<body class="inner">
+<div id="nav-root"></div>
+
+<main class="page-main" style="max-width:760px;">
+  <h1 class="page-title">Minha conta</h1>
+  <p class="page-sub">Entre ou crie sua conta para finalizar pedidos</p>
+
+  <div class="aviso-admin" id="avisoAdmin" style="display:none;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <div><strong>Área privada para administradores.</strong><br>Entre com uma conta de administrador para acessar a Movimentação de Vendas e o Cadastro de Produtos. Se você é cliente, <a href="index.html#loja">volte para a loja</a>.</div>
+  </div>
+
+  <div class="main-tabs">
+    <button class="main-tab-btn active" id="tabLogin">Entrar</button>
+    <button class="main-tab-btn" id="tabCadastro">Criar conta</button>
+  </div>
+
+  <div class="panel tab-section active" id="secLogin">
+    <div class="form-group"><label for="loginEmail">E-mail</label><input type="email" id="loginEmail" placeholder="seu@email.com" autocomplete="username"></div>
+    <div class="form-group"><label for="loginSenha">Senha</label><input type="password" id="loginSenha" placeholder="sua senha" autocomplete="current-password"></div>
+    <p class="msg" id="loginMsg"></p>
+    <button class="form-submit" id="btnLogin">Entrar</button>
+  </div>
+
+  <div class="panel tab-section" id="secCadastro">
+    <div class="form-grid">
+      <div class="form-group full"><label for="cadNome">Nome completo</label><input type="text" id="cadNome" autocomplete="name"></div>
+      <div class="form-group"><label for="cadEmail">E-mail</label><input type="email" id="cadEmail" autocomplete="email"></div>
+      <div class="form-group"><label for="cadSenha">Senha (mín. 6 caracteres)</label><input type="password" id="cadSenha" autocomplete="new-password"></div>
+      <div class="form-group"><label for="cadCpf">CPF</label><input type="text" id="cadCpf" placeholder="000.000.000-00" inputmode="numeric"><p class="hint" id="cpfStatus"></p></div>
+      <div class="form-group"><label for="cadTelefone">Telefone</label><input type="text" id="cadTelefone" placeholder="(00) 00000-0000" inputmode="tel"></div>
+      <div class="form-group"><label for="cadCep">CEP</label><input type="text" id="cadCep" placeholder="00000-000" inputmode="numeric"><p class="hint" id="cepStatus"></p></div>
+      <div class="form-group"><label for="cadNumero">Número</label><input type="text" id="cadNumero" placeholder="Casa / apto"></div>
+      <div class="form-group full"><label for="cadRua">Rua</label><input type="text" id="cadRua" placeholder="preenchida pelo CEP"></div>
+      <div class="form-group"><label for="cadBairro">Bairro</label><input type="text" id="cadBairro" placeholder="preenchido pelo CEP"></div>
+      <div class="form-group"><label for="cadCidade">Cidade / UF</label><input type="text" id="cadCidade" placeholder="preenchida pelo CEP"></div>
+      <div class="form-group full"><label for="cadComplemento">Complemento (opcional)</label><input type="text" id="cadComplemento" placeholder="Apto, bloco…"></div>
+    </div>
+    <p class="msg" id="cadMsg"></p>
+    <button class="form-submit" id="btnCadastro">Criar minha conta</button>
+  </div>
+</main>
+
+<div id="footer-root"></div>
+<script src="js/config.js"></script>
+<script src="js/demo-api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/app.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

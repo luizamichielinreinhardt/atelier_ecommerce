@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrinho — Atelier Michielin</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="shortcut icon" href="image/favicon.png" type="image/png">
+</head>
+<body class="inner">
+<div id="nav-root"></div>
+
+<main class="page-main">
+  <h1 class="page-title">Resumo do carrinho</h1>
+  <p class="page-sub">Confira as peças antes de finalizar</p>
+
+  <div class="panel" id="cartPanel">
+    <div id="cartContent"></div>
+  </div>
+
+  <div class="panel" id="entregaPanel" style="display:none;">
+    <h3>Data de entrega (opcional)</h3>
+    <div class="form-group" style="max-width:280px;">
+      <label for="dataEntrega">Data desejada para a entrega</label>
+      <input type="date" id="dataEntrega">
+    </div>
+    <p class="msg" id="dataMsg"></p>
+  </div>
+
+  <p class="msg" id="cartMsg"></p>
+  <div class="btn-row" id="cartButtons" style="display:none;">
+    <button class="btn" id="btnFinalizar">Finalizar compra</button>
+    <button class="btn outline" id="btnEsvaziar">Esvaziar carrinho</button>
+    <a class="btn outline" href="index.html#loja">Voltar à loja</a>
+  </div>
+</main>
+
+<div id="footer-root"></div>
+<script src="js/config.js"></script>
+<script src="js/demo-api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/app.js"></script>
+<script src="js/carrinho.js"></script>
+</body>
+</html>

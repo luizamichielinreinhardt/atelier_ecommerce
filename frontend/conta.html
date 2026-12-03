@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha conta — Atelier Michielin</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="shortcut icon" href="image/favicon.png" type="image/png">
+</head>
+<body class="inner">
+<div id="nav-root"></div>
+
+<main class="page-main" style="max-width:860px;">
+  <h1 class="page-title">Minha conta</h1>
+  <p class="page-sub" id="subtitulo">Seus dados e pedidos</p>
+
+  <div class="main-tabs">
+    <button class="main-tab-btn active" data-aba="pedidos">Meus pedidos</button>
+    <button class="main-tab-btn" data-aba="dados">Meus dados</button>
+  </div>
+
+  <section class="tab-section active" id="sec-pedidos">
+    <div id="bannerNovo"></div>
+    <div id="listaPedidos"><p class="msg info">Carregando…</p></div>
+  </section>
+
+  <section class="tab-section" id="sec-dados">
+    <div class="panel">
+      <h3>Dados cadastrais</h3>
+      <div class="form-grid">
+        <div class="form-group full"><label for="pNome">Nome completo</label><input type="text" id="pNome"></div>
+        <div class="form-group"><label>E-mail</label><input type="text" id="pEmail" readonly></div>
+        <div class="form-group"><label>CPF</label><input type="text" id="pCpf" readonly></div>
+        <div class="form-group"><label for="pTelefone">Telefone</label><input type="text" id="pTelefone"></div>
+        <div class="form-group"><label for="pCep">CEP</label><input type="text" id="pCep"><p class="hint" id="pCepStatus"></p></div>
+        <div class="form-group full"><label for="pRua">Rua</label><input type="text" id="pRua"></div>
+        <div class="form-group"><label for="pBairro">Bairro</label><input type="text" id="pBairro"></div>
+        <div class="form-group"><label for="pCidade">Cidade / UF</label><input type="text" id="pCidade"></div>
+        <div class="form-group"><label for="pNumero">Número</label><input type="text" id="pNumero"></div>
+        <div class="form-group"><label for="pComplemento">Complemento</label><input type="text" id="pComplemento"></div>
+      </div>
+      <p class="msg" id="perfilMsg"></p>
+      <button class="btn" id="btnSalvarPerfil">Salvar alterações</button>
+    </div>
+
+    <div class="panel">
+      <h3>Alterar senha</h3>
+      <div class="form-group" style="max-width:320px;"><label for="pSenha">Nova senha (mín. 6 caracteres)</label><input type="password" id="pSenha" autocomplete="new-password"></div>
+      <p class="msg" id="senhaMsg"></p>
+      <button class="btn outline" id="btnSenha">Atualizar senha</button>
+    </div>
+
+    <button class="btn danger" onclick="logout()">Sair da conta</button>
+  </section>
+</main>
+
+<div id="footer-root"></div>
+<script src="js/config.js"></script>
+<script src="js/demo-api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/app.js"></script>
+<script src="js/conta.js"></script>
+</body>
+</html>

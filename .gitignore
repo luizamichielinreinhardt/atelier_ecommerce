@@ -1,0 +1,9 @@
+# Segredos: NUNCA envie para o GitHub (configure no Railway > Variables)
+.env
+.env.*
+!.env.example
+
+node_modules/
+.vercel/
+*.log
+.DS_Store

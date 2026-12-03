@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel administrativo — Atelier Michielin</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="shortcut icon" href="image/favicon.png" type="image/png">
+</head>
+<body class="inner">
+<div id="nav-root"></div>
+
+<main class="page-main">
+  <h1 class="page-title">Painel administrativo</h1>
+  <p class="page-sub">Catálogo, estoque, vendas e relatórios</p>
+
+  <div class="main-tabs" id="adminTabs">
+    <button class="main-tab-btn" data-aba="produtos">Cadastro de Produtos</button>
+    <button class="main-tab-btn" data-aba="estoque">Estoque</button>
+    <button class="main-tab-btn" data-aba="categorias">Categorias</button>
+    <button class="main-tab-btn" data-aba="vendas">Movimentação de Vendas</button>
+    <button class="main-tab-btn" data-aba="relatorios">Relatórios</button>
+  </div>
+
+  <section class="tab-section" id="sec-produtos">
+    <div class="panel">
+      <h3 id="formProdutoTitulo">Novo produto</h3>
+      <div class="form-grid">
+        <div class="form-group full"><label for="aTitulo">Título</label><input type="text" id="aTitulo"></div>
+        <div class="form-group"><label for="aCategoria">Categoria</label><select id="aCategoria"></select></div>
+        <div class="form-group"><label for="aTipo">Tipo</label>
+          <select id="aTipo"><option value="roupa">Roupa pronta</option><option value="molde">Molde</option></select>
+        </div>
+        <div class="form-group"><label for="aPreco">Preço (R$)</label><input type="number" id="aPreco" min="0" step="0.01"></div>
+        <div class="form-group"><label for="aEstoque">Estoque inicial</label><input type="number" id="aEstoque" min="0" step="1" value="1">
+          <p class="hint" id="aEstoqueHint"></p></div>
+        <div class="form-group full"><label for="aDescricao">Descrição</label><textarea id="aDescricao"></textarea></div>
+        <div class="form-group full"><label for="aFoto">Foto</label><input type="file" id="aFoto" accept="image/*">
+          <img class="preview-img" id="aPreview" alt="Pré-visualização">
+          <p class="hint">A foto é reduzida automaticamente antes do envio.</p></div>
+      </div>
+      <p class="msg" id="produtoMsg"></p>
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn" id="btnSalvarProduto">Salvar produto</button>
+        <button class="btn outline" id="btnCancelarEdicao" style="display:none;">Cancelar edição</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Produtos cadastrados</h3>
+      <div class="form-group filter-input"><input type="search" id="filtroProdutos" placeholder="Filtrar por nome…"></div>
+      <div class="table-wrap" id="tabelaProdutos"></div>
+    </div>
+  </section>
+
+  <section class="tab-section" id="sec-estoque">
+    <div class="panel">
+      <h3>Movimentação de estoque</h3>
+      <p class="msg info">Entrada soma e saída subtrai da quantidade atual. O estoque não pode ficar negativo.</p>
+      <div class="table-wrap" id="tabelaEstoque"></div>
+    </div>
+  </section>
+
+  <section class="tab-section" id="sec-categorias">
+    <div class="panel">
+      <h3>Nova categoria</h3>
+      <div class="form-group" style="max-width:340px;"><label for="catNome">Nome</label><input type="text" id="catNome"></div>
+      <p class="msg" id="catMsg"></p>
+      <button class="btn" id="btnAddCat">Adicionar categoria</button>
+    </div>
+    <div class="panel">
+      <h3>Categorias</h3>
+      <div class="table-wrap" id="tabelaCategorias"></div>
+    </div>
+  </section>
+
+  <section class="tab-section" id="sec-vendas">
+    <div class="panel">
+      <h3>Pedidos</h3>
+      <p class="msg info" id="resumoVendas"></p>
+      <div class="table-wrap" id="tabelaVendas"></div>
+    </div>
+  </section>
+
+  <section class="tab-section" id="sec-relatorios">
+    <div class="panel">
+      <h3>Faturamento por categoria</h3>
+      <div class="chart-box"><canvas id="graficoVendas" height="260"></canvas></div>
+      <p class="msg info" id="vendasVazio"></p>
+    </div>
+    <div class="panel">
+      <h3>Estoque atual por produto</h3>
+      <div class="chart-box"><canvas id="graficoEstoque" height="260"></canvas></div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/demo-api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/app.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Michielin — Figurinos, Moda & Moldes</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="shortcut icon" href="image/favicon.png" type="image/png">
+</head>
+<body>
+
+<div id="nav-root"></div>
+
+<section class="hero">
+  <div class="hero-bg-photo has-photo" style="background-image:url('image/fotofundo.jpg');"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Figurinos & Moda</p>
+    <h1 class="hero-name">Atelier<em>Michielin</em></h1>
+    <p class="hero-sub">Peças exclusivas para teatro, musicais e moda — do croqui à peça finalizada</p>
+    <div class="hero-line"></div>
+    <div class="hero-cta-row">
+      <a class="contact-btn primary" href="#loja">Ver a loja</a>
+      <a class="contact-btn outline" href="#contato">Falar com o atelier</a>
+    </div>
+  </div>
+</section>
+
+<div class="promo-strip">
+  Desconto por quantidade: <strong>3 peças = 5% off</strong> · <strong>5 peças = 10% off</strong> · <strong>10 ou mais = 15% off</strong>
+</div>
+
+<section class="shop-section" id="loja">
+  <div class="section-header reveal">
+    <p class="section-label">Nosso trabalho</p>
+    <h2 class="section-title">L<em>oja</em></h2>
+    <p class="section-subtitle">Roupas já feitas e moldes autorais do atelier</p>
+  </div>
+
+  <div class="shop-toolbar">
+    <input class="search-box" id="busca" type="search" placeholder="Buscar peça pelo nome…" aria-label="Buscar peça pelo nome">
+  </div>
+  <div class="category-tabs" id="categoryTabs">
+    <button class="tab-btn active" data-cat="todos">Todos</button>
+  </div>
+
+  <div class="shop-grid" id="shopGrid">
+    <p class="loading-msg">Carregando…</p>
+  </div>
+  <p class="shop-note">Você pode montar o carrinho sem conta. Para finalizar o pedido é preciso entrar ou criar uma conta.</p>
+</section>
+
+<section class="about" id="sobre">
+  <div class="about-photo-wrapper reveal">
+    <div class="about-deco"></div>
+    <div class="about-photo-frame">
+      <img src="image/imagem_pessoal.jpg" alt="Atelier Michielin" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+    <div class="about-deco-2"></div>
+  </div>
+  <div class="reveal">
+    <p class="section-label">Sobre o atelier</p>
+    <h2 class="about-title">Figurinos<br>& <em>Moda Autoral</em></h2>
+    <p class="about-text">O Atelier Michielin nasceu da paixão por criar roupas que contam histórias. Trabalhamos com figurinos para teatro, musicais e dança, além de peças de moda autorais, transformando conceitos em criações únicas.</p>
+    <p class="about-text">Aqui você encontra peças prontas, moldes para costurar em casa e pode combinar a data de entrega do seu pedido.</p>
+    <div class="about-tags">
+      <span class="tag">Figurinos</span>
+      <span class="tag">Fantasias</span>
+      <span class="tag">Peças Exclusivas</span>
+      <span class="tag">Crochê</span>
+      <span class="tag">Moldes</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="reveal">
+    <p class="section-label" style="color: var(--beige);">Vamos criar juntos</p>
+    <h2 class="contact-title">Entre em<br><em>contato</em></h2>
+    <p class="contact-sub">Orçamentos e projetos exclusivos. Cada peça criada com dedicação e cuidado especial.</p>
+    <div class="contact-links">
+      <a href="https://www.instagram.com/atelier.michielin" target="_blank" rel="noopener" class="contact-btn primary">Instagram</a>
+      <button class="contact-btn outline" onclick="document.getElementById('contactModal').classList.add('open')">Enviar mensagem</button>
+      <a href="https://www.tiktok.com/@atelier.michielin" target="_blank" rel="noopener" class="contact-btn outline">TikTok</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-root"></div>
+
+<div class="modal" id="contactModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="document.getElementById('contactModal').classList.remove('open')" aria-label="Fechar">×</button>
+    <h3 class="modal-title">Solicitar orçamento</h3>
+    <div class="form-group"><label>Seu nome</label><input type="text" id="contactNome" placeholder="Como posso te chamar?"></div>
+    <div class="form-group"><label>WhatsApp ou e-mail</label><input type="text" id="contactContato" placeholder="Para entrar em contato"></div>
+    <div class="form-group"><label>Tipo de projeto</label>
+      <select id="contactTipo">
+        <option>Figurino teatral</option>
+        <option>Fantasia / Cosplay</option>
+        <option>Peça exclusiva de moda</option>
+        <option>Customização de peça</option>
+        <option>Crochê artesanal</option>
+        <option>Outro</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Descreva seu projeto</label><textarea id="contactMsg" placeholder="Me conte mais sobre o que você imagina..."></textarea></div>
+    <button class="form-submit" onclick="enviarWhatsApp()">Enviar solicitação</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/demo-api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/app.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
